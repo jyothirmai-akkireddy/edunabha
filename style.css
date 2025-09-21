@@ -1,0 +1,279 @@
+:root {
+  --bg-color: #121212;
+  --text-color: #ddd;
+  --primary-color: #4caf50;
+  --secondary-color: #222;
+  --error-color: #f44336;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 20px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+button {
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+  padding: 10px 20px;
+  border: none;
+  margin: 5px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #444;
+}
+
+.hidden {
+  display: none;
+}
+
+#progress-bar {
+  width: 100%;
+  height: 10px;
+  background-color: #333;
+  margin-top: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+#progress-bar > div {
+  height: 100%;
+  background-color: var(--primary-color);
+  width: 0%;
+  border-radius: 5px;
+}
+
+#voice-status {
+  margin-top: 20px;
+  font-style: italic;
+}
+
+#logout-btn-student, #logout-btn-teacher {
+  padding: 5px 12px;
+  border: none;
+  cursor: pointer;
+  background-color: var(--error-color);
+  color: white;
+  float: right;
+  font-size: 14px;
+  border-radius: 5px;
+}
+
+#logout-btn-student:hover, #logout-btn-teacher:hover {
+  background-color: #d32f2f;
+}
+
+.tab-buttons {
+  display: flex;
+  margin-bottom: 15px;
+}
+
+.role-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 5px 5px 0 0;
+  background-color: var(--secondary-color);
+  border: 1px solid #444;
+  border-bottom: none;
+  color: #ccc;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.role-btn.active {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.content-tab-btn {
+  background-color: var(--secondary-color);
+  border: 1px solid #444;
+  color: var(--text-color);
+  font-weight: bold;
+  padding: 8px 16px;
+  cursor: pointer;
+  margin-right: 5px;
+  border-radius: 5px 5px 0 0;
+  transition: background-color 0.3s;
+}
+
+.content-tab-btn.active {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.content-tab {
+  border: 1px solid #444;
+  border-radius: 0 5px 5px 5px;
+  padding: 20px;
+  margin-top: -5px;
+}
+
+#lesson-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.lesson-item {
+  background-color: var(--secondary-color);
+  border-radius: 8px;
+  padding: 20px;
+  cursor: pointer;
+  width: calc(50% - 12px);
+  transition: background-color 0.3s;
+  border: 2px solid transparent;
+}
+
+.lesson-item:hover {
+  background-color: #333;
+}
+
+.lesson-item.active {
+  border-color: var(--primary-color);
+  background-color: #2e7d32;
+}
+
+#top-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 20px;
+}
+
+#theme-toggle {
+  cursor: pointer;
+  font-size: 24px;
+  user-select: none;
+}
+
+#teacher-graphs {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 600px;
+}
+
+@media (max-width: 600px) {
+  body {
+    margin: 10px;
+  }
+
+  #modules {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .module-btn {
+    width: 100%;
+    margin: 5px 0;
+  }
+
+  #video-player {
+    width: 100%;
+    height: auto;
+  }
+
+  button {
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  #quiz-question,
+  #quiz-options {
+    font-size: 16px;
+  }
+
+  #progress-bar {
+    height: 8px;
+  }
+
+  #username,
+  #password {
+    width: 100%;
+    margin: 5px 0;
+    padding: 10px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 5px;
+  }
+
+  .tab-buttons {
+    flex-direction: column;
+  }
+
+  .role-btn {
+    border-radius: 5px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #444;
+  }
+
+  .role-btn.active {
+    border-color: var(--primary-color);
+  }
+
+  #lesson-list .lesson-item {
+    width: 100%;
+  }
+
+  #teacher-graphs {
+    gap: 20px;
+  }
+}
+
+/* Light mode overrides */
+body.light-mode {
+  --bg-color: #f0f0f0;
+  --text-color: #222;
+  --primary-color: #2e7d32;
+  --secondary-color: #fff;
+  --error-color: #d32f2f;
+}
+
+body.light-mode button {
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+}
+
+body.light-mode button:hover {
+  background-color: #f5f5f5;
+}
+
+/* Parent Dashboard Styles */
+#parent-dashboard {
+  padding: 20px;
+  background: var(--secondary-color);
+  border-radius: 8px;
+  margin-top: 30px;
+}
+
+/* Logout button styling for parent */
+#logout-btn-parent {
+  padding: 5px 12px;
+  border: none;
+  cursor: pointer;
+  background-color: var(--error-color);
+  color: white;
+  float: right;
+  font-size: 14px;
+  border-radius: 5px;
+}
+
+#logout-btn-parent:hover {
+  background-color: #d32f2f;
+}
+
+/* Responsive spacing */
+@media (max-width: 600px) {
+  #parent-dashboard {
+    margin-top: 20px;
+  }
+}

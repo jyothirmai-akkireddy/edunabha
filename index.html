@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice Learning Prototype</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="top-bar">
+    <div id="theme-toggle">🌙</div>
+  </div>
+  <div id="login-section">
+    <h2>Login</h2>
+    <div id="role-selector" class="tab-buttons">
+      <button class="role-btn active" data-role="student">Student</button>
+      <button class="role-btn" data-role="teacher">Teacher</button>
+      <button class="role-btn" data-role="parent">Parent</button>
+    </div>
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+    <button id="login-btn">Login</button>
+    <div id="login-error" style="color: #f44336; margin-top: 10px;"></div>
+  </div>
+
+  <!-- Student Dashboard -->
+  <div id="student-dashboard" class="hidden">
+    <h2>Student Dashboard
+      <button id="logout-btn-student">Logout</button>
+    </h2>
+    <div id="modules">
+      <button class="module-btn" data-module="math">Math</button>
+      <button class="module-btn" data-module="science">Science</button>
+      <button class="module-btn" data-module="english">English</button>
+      <button class="module-btn" data-module="punjabi">Punjabi</button>
+    </div>
+
+    <div id="lessons-section" class="hidden">
+      <h3>Lessons</h3>
+      <div id="lesson-list"></div>
+    </div>
+
+    <div id="content-tabs" class="hidden">
+      <nav>
+        <button class="content-tab-btn active" data-tab="lesson-text">Lesson</button>
+        <button class="content-tab-btn" data-tab="video">Video</button>
+        <button class="content-tab-btn" data-tab="quiz">Quiz</button>
+      </nav>
+
+      <section id="lesson-text" class="content-tab active"></section>
+      <section id="video" class="content-tab hidden">
+        <video id="video-player" controls width="100%">
+          <source id="video-source" src="" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </section>
+      <section id="quiz" class="content-tab hidden">
+        <div id="quiz-question"></div>
+        <div id="quiz-options"></div>
+        <button id="next-btn" disabled>Next</button>
+        <div id="progress-bar"></div>
+      </section>
+    </div>
+
+    <div id="voice-status">Voice Assistant: Not started</div>
+    <button id="voice-start-btn">Start Voice Assistant</button>
+  </div>
+
+  <!-- Teacher Dashboard -->
+  <div id="teacher-dashboard" class="hidden">
+    <h2>Teacher Dashboard
+      <button id="logout-btn-teacher">Logout</button>
+    </h2>
+    <div id="teacher-stats">
+      <h3>Classroom Stats</h3>
+      <p>Total Students: <strong>25</strong></p>
+      <p>Average Quiz Score: <strong>82%</strong></p>
+      <p>Courses Managed:</p>
+      <ul>
+        <li>Math - Progress: 78%</li>
+        <li>Science - Progress: 85%</li>
+        <li>English - Progress: 90%</li>
+      </ul>
+      <p>Active Quizzes This Week: <strong>3</strong></p>
+      <div id="teacher-graphs">
+        <canvas id="bar-chart" width="400" height="200"></canvas>
+        <canvas id="flow-chart" width="400" height="200"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parent Dashboard -->
+  <div id="parent-dashboard" class="hidden">
+    <h2>Parent Dashboard
+      <button id="logout-btn-parent">Logout</button>
+    </h2>
+    <div id="parent-stats">
+      <h3>Your Child's Progress</h3>
+      <canvas id="parent-bar-chart" width="400" height="200"></canvas>
+      <div id="parent-details"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
